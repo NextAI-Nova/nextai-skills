@@ -7,6 +7,7 @@ The user-facing install command is:
 
 ```bash
 npx skills add NextAI-Nova/nextai-skills@image-forge
+npx skills add NextAI-Nova/nextai-skills@nextai-docs
 ```
 
 ## How distribution actually works
@@ -47,6 +48,14 @@ grep -n '"version"' package.json
 ```bash
 cd ~/work/code/nextai-skills
 
+# 2b. Validate nextai-docs skill
+python3 nextai-docs/scripts/validate_nextai_docs.py
+python3 -m py_compile nextai-docs/scripts/validate_nextai_docs.py
+```
+
+```bash
+cd ~/work/code/nextai-skills
+
 # 3. Review what will ship
 git status --short
 git diff --check
@@ -65,6 +74,7 @@ Install into a throwaway directory and confirm the shipped version:
 ```bash
 cd "$(mktemp -d)"
 npx skills add NextAI-Nova/nextai-skills@image-forge -y
+npx skills add NextAI-Nova/nextai-skills@nextai-docs -y
 grep -n '^SKILL_VERSION' .agents/skills/image-forge/scripts/image_forge.py
 cat skills-lock.json
 ```
