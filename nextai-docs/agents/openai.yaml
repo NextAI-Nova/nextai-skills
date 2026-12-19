@@ -1,0 +1,3 @@
+display_name: NextAI Docs
+short_description: Route AI agents to live NextAI docs with strict Base URL, model verification, and key-safety rules.
+default_prompt: Look up the latest official NextAI documentation (.md) and help me integrate or troubleshoot NextAI following the Base URL, /v1/models verification, and API key safety rules.
